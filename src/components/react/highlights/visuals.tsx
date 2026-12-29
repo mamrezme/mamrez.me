@@ -20,6 +20,8 @@ export function HighlightVisual({ kind }: { kind: VisualKind }) {
       return <CalendarVisual />;
     case 'drawing':
       return <DrawingVisual />;
+    case 'poster':
+      return <PosterVisual />;
   }
 }
 
@@ -252,7 +254,7 @@ function CalendarVisual() {
   );
 }
 
-/* Bita — a chat thread with an agent acting on a message. */
+/* Deevi — a chat thread with an agent acting on a message. */
 function ChatVisual() {
   const reduce = useReducedMotion();
   const bubbles = [
@@ -263,7 +265,7 @@ function ChatVisual() {
   return (
     <motion.div className={frame} {...useEnter()}>
       <div className="border-highlight-line flex h-10 items-center justify-between border-b px-4">
-        <span className={label}>Bita / Telegram</span>
+        <span className={label}>Deevi / Telegram</span>
         <span className="bg-new-mark size-1.5 rounded-full" />
       </div>
       <div className="flex flex-col gap-1.5 px-3 pt-3 pb-3">
@@ -406,6 +408,88 @@ function DrawingVisual() {
           <span className="bg-highlight-ink/80 h-1 w-[78%] rounded-full" />
           <span className="bg-highlight-panel h-1 w-[52%] rounded-full" />
         </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+/* Pirang — one message in, a branded Instagram post out, headline on its own layer. */
+function PosterVisual() {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div className={frame} {...useEnter()}>
+      <div className="border-highlight-line flex h-10 items-center justify-between border-b px-4">
+        <span className={label}>Pirang / Post</span>
+        <span className="text-highlight-muted font-mono text-[8px]">1:1 · caption</span>
+      </div>
+      <div className="px-3 pt-3 pb-3">
+        <div className="bg-highlight-panel/60 rounded-md px-2.5 py-2 font-mono text-[8px]">
+          <span className="text-highlight-muted">› </span>
+          <span className="text-highlight-ink">a post for Limoo fruit shop</span>
+        </div>
+        <div className="mt-2 grid grid-cols-[auto_1fr] gap-2.5">
+          <motion.div
+            className="bg-highlight-ink/85 relative aspect-square w-[5.5rem] overflow-hidden rounded-md"
+            initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.5, ease: REVEAL_EASE }}
+          >
+            {[
+              ['left-[18%] top-[48%]', 'size-5'],
+              ['left-[44%] top-[56%]', 'size-6'],
+              ['left-[64%] top-[44%]', 'size-4'],
+            ].map(([pos, size], i) => (
+              <motion.span
+                key={i}
+                className={`bg-highlight-strong/35 absolute rounded-full ${pos} ${size}`}
+                initial={reduce ? false : { opacity: 0, y: 4 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.55 + i * 0.1, duration: 0.45, ease: REVEAL_EASE }}
+              />
+            ))}
+            <motion.span
+              className="bg-highlight-strong absolute top-2 left-2 h-1.5 w-[60%] rounded-full"
+              initial={reduce ? false : { opacity: 0, x: -4 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.9, duration: 0.45, ease: REVEAL_EASE }}
+            />
+            <motion.span
+              className="bg-highlight-strong/70 absolute top-[1.15rem] left-2 h-1 w-[40%] rounded-full"
+              initial={reduce ? false : { opacity: 0, x: -4 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 1, duration: 0.45, ease: REVEAL_EASE }}
+            />
+            <span className="bg-highlight-strong absolute right-1.5 bottom-1.5 size-2 rounded-full" />
+          </motion.div>
+          <div className="flex flex-col justify-between py-0.5">
+            <div className="flex flex-col gap-1">
+              <span className={label}>Caption</span>
+              {['w-[92%]', 'w-[78%]', 'w-[60%]'].map((w, i) => (
+                <motion.span
+                  key={w}
+                  className={`bg-highlight-ink/70 h-1 rounded-full ${w}`}
+                  initial={reduce ? false : { opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 1.1 + i * 0.1, duration: 0.4 }}
+                />
+              ))}
+            </div>
+            <motion.span
+              className="bg-highlight-panel text-highlight-ink self-start rounded-[9px] rounded-bl-[3px] px-2 py-1 font-mono text-[8px]"
+              initial={reduce ? false : { opacity: 0, y: 4 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 1.45, duration: 0.45, ease: REVEAL_EASE }}
+            >
+              make the headline yellow
+            </motion.span>
+          </div>
+        </div>
       </div>
     </motion.div>
   );

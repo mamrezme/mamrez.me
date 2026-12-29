@@ -18,7 +18,14 @@ type WorkItem = {
   href?: string;
 };
 
-export type HighlightVisual = 'chat' | 'studio' | 'table' | 'digest' | 'calendar' | 'drawing';
+export type HighlightVisual =
+  | 'chat'
+  | 'studio'
+  | 'table'
+  | 'digest'
+  | 'calendar'
+  | 'drawing'
+  | 'poster';
 
 export type Highlight = {
   slug: string;
@@ -38,7 +45,7 @@ export const profile = {
   title: 'Full-Stack Product Engineer',
   easterTitle: 'do you know shinigami love apples?',
   email: 'imohammadreza.ir@gmail.com',
-  github: 'https://github.com/iMohammadReza',
+  github: 'https://github.com/mamrezme',
   twitterHandle: '@notmamrez',
 };
 
@@ -50,18 +57,29 @@ export const intro: string[] = [
   "I'm a product engineer who takes a feature from customer discovery all the way to production — **product**, **design**, and **code** included",
   "Right now I'm at [BrowseAI](https://browse.ai), designing, building and shipping **AI features and the web app around them** — the interesting part is a spreadsheet engine that holds **500k live rows** in the browser without dropping a frame",
   'Before that, six years of leading a web team at [Divar](https://divar.ir), a marketplace used by **44M+** people, co-founding a SaaS, and contributing to open source — usually joining when the problem is still loose enough for design and code to shape it together',
+  'On the side, I run [Pirang](https://pirangai.ir) on my own: an AI tool that turns **one message** into an Instagram post for a small business, with its own logo and colours',
   'Outside work, **robotics** is the itch I keep coming back to — the same product, design and code loop, except the result moves',
   `I share side projects and experiments on [GitHub](${profile.github}) and can be reached by [email](mailto:${profile.email})`,
 ];
 
 export const highlights: Highlight[] = [
   {
-    slug: 'bita',
-    title: 'Bita',
-    kind: 'Personal AI agent',
+    slug: 'pirang',
+    title: 'Pirang',
+    kind: 'Founder · AI design for Instagram',
     years: '2026—Now',
     summary:
-      'A Telegram agent that runs my day. I write tasks, plans and reminders the way I would text a friend, and a tool-calling agent loop turns them into scheduled reminders, plans and actions. Built with TypeScript, Hono, Drizzle and the Telegram Bot API',
+      'My own startup, built and run solo. Shop and page owners describe the post they want in one message, and Pirang makes an Instagram post, story or carousel with their own logo, brand colours and a ready caption. The text sits on its own layer above the image, so changing a price or a headline is one more message, not a new image. Live in Persian on the web and on Cafe Bazaar',
+    href: 'https://pirangai.ir',
+    visual: 'poster',
+  },
+  {
+    slug: 'deevi',
+    title: 'Deevi',
+    kind: 'AI secretary on Telegram',
+    years: '2026—Now',
+    summary:
+      'A Telegram agent that runs my day, formerly called Bita. I write tasks, plans and reminders the way I would text a friend, or send a voice note or a photo, and a tool-calling agent loop turns them into scheduled reminders, plans and actions while remembering what came before. Built with TypeScript, Hono, Drizzle and the Telegram Bot API',
     href: 'https://t.me/bitabot',
     visual: 'chat',
   },
@@ -153,7 +171,7 @@ export const headerLinks: Social[] = [
     href: 'https://www.linkedin.com/in/mohammadrezairanmanesh/',
     icon: 'simple-icons:linkedin',
   },
-  { title: 'GitHub', href: 'https://github.com/iMohammadReza', icon: 'simple-icons:github' },
+  { title: 'GitHub', href: profile.github, icon: 'simple-icons:github' },
 ];
 
 export const socials: Social[] = [
