@@ -18,14 +18,7 @@ type WorkItem = {
   href?: string;
 };
 
-export type HighlightVisual =
-  | 'chat'
-  | 'studio'
-  | 'table'
-  | 'digest'
-  | 'calendar'
-  | 'drawing'
-  | 'poster';
+export type HighlightVisual = 'chat' | 'table' | 'digest' | 'calendar' | 'drawing' | 'poster';
 
 export type Highlight = {
   slug: string;
@@ -82,16 +75,6 @@ export const highlights: Highlight[] = [
       'A Telegram agent that runs my day, formerly called Bita. I write tasks, plans and reminders the way I would text a friend, or send a voice note or a photo, and a tool-calling agent loop turns them into scheduled reminders, plans and actions while remembering what came before. Built with TypeScript, Hono, Drizzle and the Telegram Bot API',
     href: 'https://t.me/bitabot',
     visual: 'chat',
-  },
-  {
-    slug: 'houshang',
-    title: 'Houshang',
-    kind: 'Telegram AI studio',
-    years: '2026—Now',
-    summary:
-      'A Telegram web app for generating music, text, video and photos in one place, with access to every major model. Pick a medium, write a prompt, switch models on the fly and keep the whole studio inside the chat you already use, no separate accounts or subscriptions per model',
-    href: 'https://t.me/houshangrobot',
-    visual: 'studio',
   },
   {
     slug: 'dino-ai',

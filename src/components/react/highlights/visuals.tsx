@@ -10,8 +10,6 @@ export function HighlightVisual({ kind }: { kind: VisualKind }) {
   switch (kind) {
     case 'chat':
       return <ChatVisual />;
-    case 'studio':
-      return <StudioVisual />;
     case 'table':
       return <TableVisual />;
     case 'digest':
@@ -90,70 +88,6 @@ function TableVisual() {
             </motion.span>
           ))
         )}
-      </div>
-    </motion.div>
-  );
-}
-
-/* Houshang — a creation studio: medium tabs, a prompt, and a generation filling in. */
-function StudioVisual() {
-  const reduce = useReducedMotion();
-  const media = ['Music', 'Text', 'Video', 'Photo'];
-  const active = 3;
-  return (
-    <motion.div className={frame} {...useEnter()}>
-      <div className="border-highlight-line flex h-10 items-center justify-between border-b px-4">
-        <span className={label}>Houshang / Studio</span>
-        <span className="text-highlight-muted font-mono text-[8px]">flux · 1.1</span>
-      </div>
-      <div className="border-highlight-line flex gap-1 border-b px-3 py-2">
-        {media.map((m, i) => (
-          <motion.span
-            key={m}
-            className={`rounded-full px-2 py-0.5 font-mono text-[8px] ${
-              i === active
-                ? 'bg-highlight-ink text-highlight-strong'
-                : 'text-highlight-muted bg-highlight-panel/70'
-            }`}
-            initial={reduce ? false : { opacity: 0, y: 4 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 + i * 0.06, duration: 0.4, ease: REVEAL_EASE }}
-          >
-            {m}
-          </motion.span>
-        ))}
-      </div>
-      <div className="px-3 pt-3 pb-3">
-        <div className="bg-highlight-panel/60 rounded-md px-2.5 py-2 font-mono text-[8px]">
-          <span className="text-highlight-muted">› </span>
-          <span className="text-highlight-ink">a lighthouse at dawn, film grain</span>
-        </div>
-        <div className="mt-2 grid grid-cols-4 gap-1">
-          {[0, 1, 2, 3].map((i) => (
-            <motion.span
-              key={i}
-              className="bg-highlight-ink/85 aspect-square rounded-[4px]"
-              style={{ opacity: 0.35 + i * 0.16 }}
-              initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 0.35 + i * 0.16, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.45 + i * 0.12, duration: 0.45, ease: REVEAL_EASE }}
-            />
-          ))}
-        </div>
-        <div className="mt-2 flex items-center justify-between">
-          <span className={label}>Generating</span>
-          <span className="bg-highlight-panel relative h-1 w-24 overflow-hidden rounded-full">
-            <motion.span
-              className="bg-highlight-ink absolute inset-y-0 left-0 rounded-full"
-              initial={reduce ? { width: '72%' } : { width: '8%' }}
-              whileInView={{ width: '72%' }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5, duration: 1.2, ease: REVEAL_EASE }}
-            />
-          </span>
-        </div>
       </div>
     </motion.div>
   );
